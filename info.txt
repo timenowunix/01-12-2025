@@ -1,0 +1,36 @@
+api-gateway/
+├── cmd/
+│   └── main.go
+├── api/
+│   ├── rest/
+│   │   ├── handler/       # HTTP обработчики (REST API)
+│   │   ├── router/        # маршруты
+│   │   └── server/        # запуск HTTP сервера
+│   └── dto/               # структуры для REST запросов/ответов
+├── internal/
+│   ├── config/            # env-конфигурация
+│   ├── middleware/        # CORS, RateLimit, Logging и т.д.
+│   ├── service/           # gRPC-клиенты + бизнес-логика Gateway
+│   │   ├── cart_client.go
+│   │   ├── order_client.go
+│   │   └── gateway_service.go  # оркестрация нескольких клиентов
+│   └── util/
+├── pkg/
+│   └── logger/
+├── .env
+└── go.mod
+
+
+saga-orchestrator/
+├── cmd/
+│   └── main.go
+├── internal/
+│   ├── config/               # env-конфигурация (Kafka, логгер, интервалы)
+│   └── kafka/                # всё, что связано с Kafka и Saga
+│       ├── consumer.go       # слушает order.created, reserve.result
+│       ├── producer.go       # пишет reserve.request, reserve.cancel
+│       └── orchestrator.go   # координирует процесс Saga
+├── pkg/
+│   └── logger/               # инициализация zap/logrus логгера
+├── .env
+└── go.mod
